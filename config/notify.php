@@ -9,7 +9,7 @@ return [
     | پنل پیامکی پیش‌فرض
     |--------------------------------------------------------------------------
     | نام پنل پیامکی که به صورت پیش‌فرض استفاده می‌شود
-    | مقادیر مجاز: mediana, melipayamak, ghasedak, smsir, ippanel
+    | مقادیر مجاز: mediana, melipayamak, ghasedak, smsir, ippanel, farazsms
     */
     'default' => Config::env('Notify_DEFAULT_DRIVER', 'smsir'),
 
@@ -98,6 +98,14 @@ return [
             'sender'      => Config::env('IPPANEL_SENDER', ''),
             'base_url'    => 'https://edge.ippanel.com/v1',
             'ssl_verify'  => Config::env('IPPANEL_SSL_VERIFY', null),
+        ],
+
+        'farazsms' => [
+            'api_key'        => Config::env('FARAZSMS_API_KEY', ''),
+            'sender'         => Config::env('FARAZSMS_SENDER', ''),
+            'base_url'       => 'https://api.iranpayamak.com',
+            'number_format'  => Config::env('FARAZSMS_NUMBER_FORMAT', 'english'),
+            'ssl_verify'     => Config::env('FARAZSMS_SSL_VERIFY', null),
         ],
 
     ],

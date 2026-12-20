@@ -5,6 +5,7 @@ namespace Extenbox\Notify;
 use Illuminate\Support\Facades\DB;
 use Extenbox\Notify\Contracts\SmsDriver;
 use Extenbox\Notify\Contracts\SmsResponse;
+use Extenbox\Notify\Drivers\FarazSms;
 use Extenbox\Notify\Drivers\Ghasedak;
 use Extenbox\Notify\Drivers\IpPanel;
 use Extenbox\Notify\Drivers\Mediana;
@@ -23,6 +24,7 @@ class NotifyManager
         'ghasedak'    => Ghasedak::class,
         'smsir'       => SmsIr::class,
         'ippanel'     => IpPanel::class,
+        'farazsms'    => FarazSms::class,
     ];
 
     public function __construct(protected array $config = [])
