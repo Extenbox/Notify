@@ -2,7 +2,7 @@
 
 Framework-agnostic PHP SMS package with optional Laravel integration.
 
-Supported providers: `mediana`, `melipayamak`, `ghasedak`, `smsir`, `ippanel`.
+Supported providers: `mediana`, `melipayamak`, `ghasedak`, `smsir`, `ippanel`, `farazsms`.
 
 ## Install
 
@@ -166,6 +166,9 @@ $lines = $mediana->getLines();
 $meliPayamak = Notify::driver('melipayamak');
 $credit = $meliPayamak->getCredit();
 $messages = $meliPayamak->getMessages(1, 0, 10);
+
+$farazsms = Notify::driver('farazsms');
+$balance = $farazsms->credit();
 ```
 
 Every driver also supports raw requests for newly added provider endpoints:
@@ -174,6 +177,7 @@ Every driver also supports raw requests for newly added provider endpoints:
 $response = Notify::driver('smsir')->rawGet('report/sent', ['page' => 1]);
 $response = Notify::driver('ghasedak')->rawPostForm('sms/status', ['id' => '123', 'type' => 1]);
 $response = Notify::driver('ippanel')->rawPost('api/report/messages', ['page' => 1]);
+$response = Notify::driver('farazsms')->rawGet('ws/v1/account/balance');
 ```
 
 ## Notes
